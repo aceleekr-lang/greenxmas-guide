@@ -4,7 +4,7 @@
 
 window.G = {
   RESERVE_URL: '',          // 네이버 예약 주소 (비워 두면 「오픈 예정」)
-  CONTEST_URL: '',          // 꾸물냥 그림 사전공모 접수 페이지 주소
+  CONTEST_URL: 'https://greenxmas-contest.vercel.app',          // 꾸물냥 그림 사전공모 접수 페이지 주소
   PHONE: '0507-1308-9392',
   ADDRESS: '경남 밀양시 단장면 관광단지로 78 (선샤인밀양테마파크)',
   DATE: '2026-12-19',
