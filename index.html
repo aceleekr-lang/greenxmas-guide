@@ -165,6 +165,22 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
 @keyframes kkmZ{0%{opacity:0;transform:translate(0,6px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
 @media (prefers-reduced-motion:reduce){.kkm .kh{transition:none}.kkm.sleep .kin,.kkm.sleep .kz{animation:none;opacity:1}}
 
+
+/* 걷는 양 */
+.sheepbar{position:relative;display:block;width:100%;height:122px;margin:10px 0 4px;border:2px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;text-align:left;background:linear-gradient(#eaf5ff 0%,#f4fbf0 52%,#cfe8b8 53%,#b9dc9c 100%)}
+.sheepbar .lb{position:absolute;left:12px;top:8px;right:12px;font-family:'Jua';font-size:17px;color:var(--green);line-height:1.25;z-index:1}
+.sheepbar .lb small{display:block;font-family:'Gowun Dodum';font-size:13px;color:var(--muted)}
+.sheepbar .sh{position:absolute;bottom:3px;left:-90px;width:70px;aspect-ratio:300/280;animation:shWalk 12s linear infinite;z-index:2}
+.sheepbar .sh img{position:absolute;inset:0;width:100%}
+.sheepbar .sh .f1{animation:shF1 .5s steps(1) infinite}.sheepbar .sh .f2{animation:shF2 .5s steps(1) infinite}
+.sheepbar .sh .in{position:absolute;inset:0;animation:shBob .25s ease-in-out infinite alternate}
+.sheepbar .say{position:absolute;left:98%;top:30%;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:0 6px;font-family:'Jua';font-size:12px;color:var(--ink);white-space:nowrap;opacity:0;animation:shSay 12s linear infinite}
+@keyframes shWalk{0%{left:-200px}80%{left:calc(100% + 10px)}100%{left:calc(100% + 10px)}}
+@keyframes shF1{0%{opacity:1}50%{opacity:0}}
+@keyframes shF2{0%{opacity:0}50%{opacity:1}}
+@keyframes shBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes shSay{0%,30%{opacity:0}34%,52%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sheepbar .sh{animation:none;left:auto;right:14px}.sheepbar .sh .f1,.sheepbar .sh .f2,.sheepbar .sh .in{animation:none}.sheepbar .sh .f2{opacity:0}.sheepbar .say{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -192,6 +208,10 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
     <span class="chip">🎟 <b>입장 무료</b></span>
     <span class="chip">☔ 마켓·체험·공연 모두 실내</span>
   </div>
+  <button type="button" class="sheepbar" data-go="lawn" aria-label="양 친구 만나기 안내 보기">
+    <span class="lb">🐑 산타 양 친구들이 행사장을 돌아다녀요!<small>하루 종일 어디서 나타날지 몰라요 · 눌러서 만나는 법 보기</small></span>
+    <span class="sh"><span class="in"><img class="f1" src="sheep_walk1.webp" alt=""><img class="f2" src="sheep_walk2.webp" alt=""></span><span class="say">메에~ 나 찾아 봐!</span></span>
+  </button>
 
   <div class="card">
     <img class="pic" src="reserve.jpg" alt="꿀잠 구조대 모집 중! 네이버 사전예약 시 참여권 1매당 밀양사랑상품권 10,000원 페이백, 선착순 400명">
@@ -226,7 +246,7 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
 
   <div class="card">
     <h2>잠옷 입고 오면 「파자마 꿀잠단」!</h2>
-    <img class="pic" src="pajama.jpg" alt="파자마 꿀잠단 배지" style="max-width:220px;margin:8px auto">
+    <img class="pic" src="pajama_come.jpg" alt="잠옷 입고 오면 파자마 꿀잠단! 오전 10~12시 웰컴존 등록부스">
     <p>참여권을 산 사람은 모두 <b>꿀잠 구조대</b>예요. 그중 <b>잠옷을 입고 온 꿀잠 구조대</b>는 <b>파자마 꿀잠단</b>이 될 수 있어요.</p>
     <h3>파자마 꿀잠단만의 혜택</h3>
     <ul class="dot">
