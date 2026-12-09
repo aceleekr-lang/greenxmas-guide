@@ -85,7 +85,7 @@ nav.tabs button.on{color:var(--red)}
 .hide{display:none!important}
 .zctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:10}
 .zctl button{width:38px;height:38px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:20px;cursor:pointer;font-family:'Jua'}
-.maphint{position:absolute;left:10px;bottom:10px;right:56px;background:rgba(255,255,255,.92);border-radius:12px;padding:5px 10px;font-size:12.5px;z-index:10;pointer-events:none}
+.maphint{transition:opacity .6s;position:absolute;left:10px;bottom:10px;right:56px;background:rgba(255,255,255,.92);border-radius:12px;padding:5px 10px;font-size:12.5px;z-index:10;pointer-events:none}
 .legend{display:grid;gap:8px;margin-top:12px}
 .lg{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:left;font-family:inherit;color:inherit;width:100%}
 .lg i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-family:'Jua';display:flex;align-items:center;justify-content:center}
@@ -446,12 +446,12 @@ function kkmDoze(k,o){ o=o||{}; var T=[];
 var cur='home', back=null;
 function show(p){ cur=p; back=null; $('mapBack').hidden=true; document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('on',s.id==='p-'+p)});
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p)});
-  window.scrollTo(0,0); if(p==='map') setTimeout(mapHome,0); if(p==='time') renderTime(); }
+  window.scrollTo(0,0); if(p==='map'){ setTimeout(mapHome,0); setTimeout(hintShow,0) } if(p==='time') renderTime(); }
 $('tabs').onclick=function(e){var b=e.target.closest('button'); if(b) show(b.dataset.p)};
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]'); if(!b) return; e.preventDefault(); goPlace(b.dataset.go)});
 
 $('mapBack').onclick=function(){ var b=back; if(!b) return; closeSheet(); show(b.p); setTimeout(function(){window.scrollTo(0,b.y)},0) };
-var wcT=null;
+var wcT=null; var hintT=null; function hintShow(){ var h=$('hint'); h.style.opacity='1'; clearTimeout(hintT); hintT=setTimeout(function(){h.style.opacity='0'},3500) }
 /* ── 링크 ── */
 var rb=$('reserveBtn'); if(G.RESERVE_URL){ rb.href=G.RESERVE_URL } else { rb.classList.add('off'); rb.textContent='예약하기 (오픈 예정)'; rb.removeAttribute('target'); rb.onclick=function(e){e.preventDefault(); alert('네이버 사전예약은 곧 열려요!')} }
 var cb=$('contestBtn'); if(G.CONTEST_URL){ cb.href=G.CONTEST_URL } else { cb.classList.add('off'); cb.textContent='그림 공모 접수 페이지 (준비 중)'; cb.removeAttribute('target'); cb.onclick=function(e){e.preventDefault()} }
@@ -526,7 +526,7 @@ function refresh(){ var km=kmin(), exp=k>=km*1.7||filt!=='all';
       el.classList.toggle('hide',!vis); el.querySelector('.lb').classList.toggle('hide',k<km*1.7&&filt==='all');
       el.classList.toggle('on',selPlace===el.dataset.pl&&selPt===+el.dataset.i) } });
   $('route').style.display=(filt==='all'||filt==='start')?'':'none';
-  var rv=(filt==='all'||filt==='start'); $('sflag').classList.toggle('hide',!rv); $('sflag').classList.toggle('sm',!exp); $('ptag').classList.toggle('hide',!rv||exp&&k>=km*2.6);
+  var rv=(filt==='all'||filt==='start'); $('sflag').classList.toggle('hide',!rv); $('sflag').classList.toggle('sm',!exp); $('ptag').classList.toggle('hide',!rv||!exp||k>=km*2.6);
   clearTimeout(dcT); dcT=setTimeout(declutter,60);
   $('hint').textContent=exp?'포인트를 누르면 자세히 볼 수 있어요 · ⟲ 누르면 처음으로':'장소를 누르면 할 수 있는 것과 시간표가 나와요 · 확대하면 포인트가 펼쳐져요';
 }
@@ -571,7 +571,7 @@ $('zhome').onclick=function(){selPlace=null;selPt=null;mapHome()};
 window.addEventListener('resize',function(){ if(cur==='map') apply() });
 // 드래그·핀치·휠
 var P={}, moved=false, last=null, downEl=null;
-box.addEventListener('pointerdown',function(e){ if(e.target.closest('.zctl')) return; downEl=e.target.closest('.pin,.pt'); P[e.pointerId]={x:e.clientX,y:e.clientY}; moved=false; last=null });
+box.addEventListener('pointerdown',function(e){ clearTimeout(hintT); $('hint').style.opacity='0'; if(e.target.closest('.zctl')) return; downEl=e.target.closest('.pin,.pt'); P[e.pointerId]={x:e.clientX,y:e.clientY}; moved=false; last=null });
 box.addEventListener('pointermove',function(e){ if(!P[e.pointerId]) return; var ids=Object.keys(P), r=box.getBoundingClientRect();
   if(ids.length===1){ var dx=e.clientX-P[e.pointerId].x, dy=e.clientY-P[e.pointerId].y; if(Math.abs(dx)+Math.abs(dy)>3) moved=true; tx+=dx; ty+=dy; P[e.pointerId]={x:e.clientX,y:e.clientY}; apply() }
   else if(ids.length===2){ P[e.pointerId]={x:e.clientX,y:e.clientY}; var a=P[ids[0]], b=P[ids[1]], d=Math.hypot(a.x-b.x,a.y-b.y), mx=(a.x+b.x)/2-r.left, my=(a.y+b.y)/2-r.top;
