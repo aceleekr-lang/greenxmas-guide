@@ -140,6 +140,28 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
 #intro .end .btn{max-width:360px;margin:0 auto}
 #intro .skip{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));background:rgba(255,255,255,.85);border:0;border-radius:99px;padding:6px 14px;font-family:'Gowun Dodum';font-size:14px;z-index:3;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#intro .v{transition:none}}
+#intro .kkm{position:absolute;left:50%;bottom:30%;width:min(62vw,300px);transform:translateX(-50%);z-index:2}
+#intro.done .kkm{bottom:36%;width:min(46vw,220px);transition:all .9s}
+/* 꾸물냥 꾸벅꾸벅 */
+.kkm{position:relative;aspect-ratio:1024/1000;pointer-events:none;container-type:inline-size}
+.kkm .kin{position:absolute;inset:0;transform-origin:50% 96%}
+.kkm.sleep .kin{animation:kkmBr 3.2s ease-in-out infinite}
+.kkm .kb{position:absolute;left:6.05%;top:48.1%;width:74.61%}
+.kkm .kh{position:absolute;left:23.44%;top:4.9%;width:59.57%;transform-origin:50% 88%;transition:transform 1.3s cubic-bezier(.45,0,.6,1)}
+.kkm .kh img{display:block;width:100%}
+.kkm .kh img+img{position:absolute;left:0;top:0;opacity:0}
+.kkm[data-e="1"] .kh .e1,.kkm[data-e="2"] .kh .e2{opacity:1}
+.kkm.nod .kh{transform:translateY(7%) rotate(9deg)}
+.kkm.nod2 .kh{transform:translateY(9%) rotate(-4deg)}
+.kkm.jerk .kh{transition:transform .18s cubic-bezier(.2,1.6,.4,1)}
+.kkm .kz{position:absolute;font-family:'Jua',sans-serif;color:#fff;opacity:0;text-shadow:0 2px 6px rgba(0,0,0,.45);font-size:14cqw;font-weight:700}
+.kkm .kz:nth-of-type(1){left:76%;top:6%}.kkm .kz:nth-of-type(2){left:86%;top:-2%;font-size:10cqw}.kkm .kz:nth-of-type(3){left:93%;top:-11%;font-size:7cqw}
+.kkm.sleep .kz{animation:kkmZ 2.4s ease-in-out infinite}
+.kkm.sleep .kz:nth-of-type(2){animation-delay:.8s}.kkm.sleep .kz:nth-of-type(3){animation-delay:1.6s}
+@keyframes kkmBr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
+@keyframes kkmZ{0%{opacity:0;transform:translate(0,6px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
+@media (prefers-reduced-motion:reduce){.kkm .kh{transition:none}.kkm.sleep .kin,.kkm.sleep .kz{animation:none;opacity:1}}
+
 </style>
 </head>
 <body>
@@ -148,7 +170,7 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
   <div class="v"></div>
   <button class="skip" id="skip" type="button">건너뛰기</button>
   <div class="bubble" id="bub">꾸물냥이 꾸벅꾸벅 졸아요…</div>
-  <span class="z">Z</span><span class="z">z</span><span class="z">z</span>
+  <div class="kkm" data-e="0" aria-hidden="true"><div class="kin"><img class="kb" src="kkm_body.webp" alt=""><div class="kh"><img src="kkm_head_open.webp" alt=""><img class="e1" src="kkm_head_half.webp" alt=""><img class="e2" src="kkm_head_sleep.webp" alt=""></div></div><span class="kz">Z</span><span class="kz">z</span><span class="kz">z</span></div>
   <div class="end">
     <h1>쿨쿨… 꾸물냥이 잠들자<br>마을의 색이 모두 잠들었어요</h1>
     <p>꿀잠 구조대가 되어 색을 깨워 주세요!</p>
@@ -324,6 +346,25 @@ var PL={}; G.PLACES.forEach(function(p){PL[p.id]=p});
 if(G.SHOW_MARKET===false){ var mc=document.getElementById('marketCard'); if(mc) mc.remove(); }
 var OX=2000,OY=300,W0=4300,H0=4644; function fx(x){return (x-OX)/W0*100} function fy(y){return (y-OY)/H0*100}
 
+/* 꾸물냥 꾸벅꾸벅: 두 번 졸다 화들짝 → 세 번째에 잠듦. loop면 잠시 뒤 깨어나 반복 */
+function kkmDoze(k,o){ o=o||{}; var T=[];
+  function at(ms,f){T.push(setTimeout(f,ms))}
+  function e(n){k.dataset.e=n}
+  function cls(a,on){k.classList.toggle(a,on)}
+  function run(){ T.forEach(clearTimeout); T=[]; cls('sleep',false); cls('nod',false); cls('nod2',false); e(0);
+    at(700,function(){e(1)}); at(820,function(){e(0)}); at(950,function(){e(1)}); at(1100,function(){e(0)});
+    at(1600,function(){e(1)}); at(1900,function(){cls('nod',true)}); at(2700,function(){e(2)});
+    at(3300,function(){cls('jerk',true);cls('nod',false);e(0)}); at(3600,function(){cls('jerk',false)});
+    at(4300,function(){e(1)}); at(4500,function(){cls('nod2',true)}); at(5300,function(){e(2)});
+    at(5900,function(){cls('jerk',true);cls('nod2',false);e(1)}); at(6200,function(){cls('jerk',false)});
+    at(6700,function(){e(2);cls('nod',true)});
+    at(7600,function(){cls('sleep',true); o.onSleep&&o.onSleep()});
+    if(o.loop) at(7600+(o.sleepMs||6000),run);
+  }
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ e(2); cls('nod',true); cls('sleep',true); o.onSleep&&o.onSleep(); return {stop:function(){}}; }
+  run(); return {stop:function(){T.forEach(clearTimeout)}};
+}
+
 /* ── 인트로: 컬러 마을 → 꾸물냥이 졸다 잠들면 회색 마을 ── */
 (function(){
   var el=$('intro'), seen=false; try{seen=sessionStorage.getItem('gcIntro')==='1'}catch(e){}
@@ -332,9 +373,8 @@ var OX=2000,OY=300,W0=4300,H0=4644; function fx(x){return (x-OX)/W0*100} functio
   var T=[]; function at(ms,f){T.push(setTimeout(f,ms))}
   at(600,function(){$('bub').classList.add('on')});
   at(2300,function(){$('bub').textContent='하암… 너무 졸려…'});
-  at(3600,function(){el.classList.add('zz'); $('bub').classList.remove('on')});
-  at(4200,function(){el.classList.add('sleep')});
-  at(7600,function(){el.classList.add('done')});
+  var kd=kkmDoze(el.querySelector('.kkm'),{onSleep:function(){ $('bub').classList.remove('on'); el.classList.add('sleep'); at(3400,function(){el.classList.add('done')}); }});
+  $("skip").addEventListener('click',function(){kd.stop()});
   $('skip').onclick=function(e){e.stopPropagation(); T.forEach(clearTimeout); close()};
   $('enter').onclick=function(e){e.stopPropagation(); close()};
 })();
