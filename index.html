@@ -144,7 +144,7 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
 #intro .skip{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));background:rgba(255,255,255,.85);border:0;border-radius:99px;padding:6px 14px;font-family:'Gowun Dodum';font-size:14px;z-index:3;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#intro .v{transition:none}}
 #intro .kkm{position:absolute;left:50%;bottom:30%;width:min(62vw,300px);transform:translateX(-50%);z-index:2}
-#intro.done .kkm{bottom:36%;width:min(46vw,220px);transition:all .9s}
+#intro.done .kkm{bottom:calc(9% + 210px);width:min(40vw,180px);transition:all .9s}
 /* 꾸물냥 꾸벅꾸벅 */
 .kkm{position:relative;aspect-ratio:1024/960;pointer-events:none;container-type:inline-size}
 .kkm .kin{position:absolute;inset:0;transform-origin:50% 96%}
@@ -424,7 +424,7 @@ function kkmDoze(k,o){ o=o||{}; var T=[];
   var T=[]; function at(ms,f){T.push(setTimeout(f,ms))}
   at(600,function(){$('bub').classList.add('on')});
   at(2300,function(){$('bub').textContent='하암… 너무 졸려…'});
-  var kd=kkmDoze(el.querySelector('.kkm'),{onSleep:function(){ $('bub').classList.remove('on'); el.classList.add('sleep'); at(3400,function(){el.classList.add('done')}); }});
+  var kd=kkmDoze(el.querySelector('.kkm'),{onSleep:function(){ $('bub').classList.remove('on'); el.classList.add('sleep'); at(3400,function(){ var e=el.querySelector('.end'), k=el.querySelector('.kkm'); el.classList.add('done'); k.style.bottom=(el.clientHeight-e.offsetTop+14)+'px' }); }});
   $("skip").addEventListener('click',function(){kd.stop()});
   $('skip').onclick=function(e){e.stopPropagation(); T.forEach(clearTimeout); close()};
   $('enter').onclick=function(e){e.stopPropagation(); close()};
