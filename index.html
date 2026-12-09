@@ -81,7 +81,7 @@ nav.tabs button.on{color:var(--red)}
 .pt.mission{background:var(--red);border-color:#fff;color:#fff;font-family:'Jua';font-size:15px}
 .pt.fac{width:24px;height:24px;font-size:12px;border-color:#1c2a3a}
 .pt.on{outline:3px solid var(--gold);z-index:5}
-.pt .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;background:rgba(255,255,255,.95);border-radius:6px;padding:0 5px;font-size:11px;white-space:nowrap;color:var(--ink);font-family:'Gowun Dodum';pointer-events:none}
+.pt .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;background:rgba(255,255,255,.95);border-radius:6px;padding:1px 6px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.18);white-space:nowrap;color:var(--ink);font-family:'Gowun Dodum';pointer-events:none}
 .hide{display:none!important}
 .zctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:10}
 .zctl button{width:38px;height:38px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:20px;cursor:pointer;font-family:'Jua'}
@@ -181,6 +181,18 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
 @keyframes shBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 @keyframes shSay{0%,30%{opacity:0}34%,52%{opacity:1}56%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.sheepbar .sh{animation:none;left:auto;right:14px}.sheepbar .sh .f1,.sheepbar .sh .f2,.sheepbar .sh .in{animation:none}.sheepbar .sh .f2{opacity:0}.sheepbar .say{animation:none;opacity:1}}
+
+.pt .lb.lbx{display:none}.pt.on .lb.lbx{display:block}
+@keyframes rflow{from{stroke-dashoffset:76}to{stroke-dashoffset:0}}
+#route .flow{animation:rflow 1.1s linear infinite}
+.sflag{position:absolute;transform:translate(-50%,-100%) scale(var(--ik,1));transform-origin:50% 100%;z-index:6;pointer-events:none;margin-top:-34px}
+.sflag span{display:block;background:var(--red);color:#fff;font-family:'Jua';font-size:15px;padding:5px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:sfp 1.4s ease-in-out infinite;transform-origin:50% 100%}
+.sflag span:after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--red);border-bottom:0}
+.sflag.sm span{font-size:12px;padding:3px 8px}.sflag.sm small{display:none}
+.sflag small{display:block;font-family:'Gowun Dodum';font-size:11.5px;opacity:.95}
+@keyframes sfp{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.06)}}
+.ptag{position:absolute;transform:scale(var(--ik,1)) translate(26px,-150%);transform-origin:0 0;z-index:6;pointer-events:none;background:#1c2a3a;color:#fff;font-family:'Jua';font-size:13px;padding:3px 10px;border-radius:10px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#route .flow,.sflag span{animation:none}}
 </style>
 </head>
 <body>
@@ -488,7 +500,7 @@ $('filters').onclick=function(e){var b=e.target.closest('button'); if(!b) return
   [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)}); refresh(); if(filt!=='all') mapHome() };
 // 경로
 (function(){ var r=G.ROUTE, d='M'+r[0][0]+' '+r[0][1]; for(var i=1;i<r.length;i++) d+=' L'+r[i][0]+' '+r[i][1];
-  $('route').innerHTML='<path d="'+d+'" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="'+d+'" fill="none" stroke="#c8323c" stroke-width="18" stroke-dasharray="46 30" stroke-linecap="round" stroke-linejoin="round"/>' })();
+  $('route').innerHTML='<path d="'+d+'" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path class="flow" d="'+d+'" fill="none" stroke="#c8323c" stroke-width="18" stroke-dasharray="46 30" stroke-linecap="round" stroke-linejoin="round"/>' })();
 // 마커 만들기
 var ALLPTS=[];
 G.PLACES.forEach(function(p){
@@ -502,16 +514,47 @@ G.PLACES.forEach(function(p){
     e.style.left=fx(t.x)+'%'; e.style.top=fy(t.y)+'%'; e.innerHTML=(t.k==='mission'?t.m:(t.icon||'•'))+'<span class="lb">'+esc(t.t.replace(/^[①-⑨]\s*/,'').replace(/\s*\(.*\)$/,''))+'</span>';
     e.setAttribute('aria-label',t.t); mk.appendChild(e); ALLPTS.push({p:p,t:t,i:i,el:e}) });
 });
+(function(){ var r=G.ROUTE, e=r[r.length-1], s0=r[0];
+  var f=document.createElement('div'); f.className='sflag'; f.id='sflag'; f.style.left=fx(e[0])+'%'; f.style.top=fy(e[1])+'%'; f.innerHTML='<span>🚩 여기서 시작!<small>웰컴존 · 참여권 · 미션 키트</small></span>'; mk.appendChild(f);
+  var t=document.createElement('div'); t.className='ptag'; t.id='ptag'; t.style.left=fx(s0[0])+'%'; t.style.top=fy(s0[1])+'%'; t.textContent='웰컴존 먼저 →'; mk.appendChild(t); })();
 function refresh(){ var km=kmin(), exp=k>=km*1.7||filt!=='all';
-  [].forEach.call(mk.children,function(el){
+  [].forEach.call(mk.children,function(el){ if(!el.dataset.pl) return;
     if(el.classList.contains('pin')){ el.classList.toggle('hide',exp); el.classList.toggle('mini',k<km*1.3); el.classList.toggle('on',el.dataset.pl===selPlace) }
     else { var p=PL[el.dataset.pl], t=p.pts[+el.dataset.i]; var vis=exp&&(filt==='all'||t.k===filt||(filt==='animal'&&t.k==='animal'));
       if(filt==='all'&&t.k==='fac'&&k<km*2.6) vis=false;           // 편의시설은 더 확대하거나 「편의시설」을 눌렀을 때
       if(filt==='fac') vis=t.k==='fac';
-      el.classList.toggle('hide',!vis); el.querySelector('.lb').classList.toggle('hide',k<km*2.3&&filt==='all');
+      el.classList.toggle('hide',!vis); el.querySelector('.lb').classList.toggle('hide',k<km*1.7&&filt==='all');
       el.classList.toggle('on',selPlace===el.dataset.pl&&selPt===+el.dataset.i) } });
   $('route').style.display=(filt==='all'||filt==='start')?'':'none';
+  var rv=(filt==='all'||filt==='start'); $('sflag').classList.toggle('hide',!rv); $('sflag').classList.toggle('sm',!exp); $('ptag').classList.toggle('hide',!rv||exp&&k>=km*2.6);
+  clearTimeout(dcT); dcT=setTimeout(declutter,60);
   $('hint').textContent=exp?'포인트를 누르면 자세히 볼 수 있어요 · ⟲ 누르면 처음으로':'장소를 누르면 할 수 있는 것과 시간표가 나와요 · 확대하면 포인트가 펼쳐져요';
+}
+
+var dcT=null, PRI={mission:0,start:1,event:2,animal:3,market:4,food:5,make:6,fac:7};
+function declutter(){ var Wb=box.clientWidth, H=ih(), L=[];
+  ALLPTS.forEach(function(o){ var el=o.el; el.style.marginLeft=el.style.marginTop='0px'; if(el.classList.contains('hide')) return;
+    L.push({el:el,x:tx+fx(o.t.x)/100*Wb*k,y:ty+fy(o.t.y)/100*H*k,dx:0,dy:0,pr:PRI[o.t.k]==null?5:PRI[o.t.k],r:o.t.k==='fac'?13:16}) });
+  // ① 몰린 포인트 펼치기
+  for(var it=0;it<12;it++){ var mv=false;
+    for(var i=0;i<L.length;i++) for(var j=i+1;j<L.length;j++){ var a=L[i],b=L[j], ax=a.x+a.dx, ay=a.y+a.dy, bx=b.x+b.dx, by=b.y+b.dy, ddx=bx-ax, ddy=by-ay, d=Math.hypot(ddx,ddy), need=a.r+b.r+4;
+      if(d<need){ if(d<.01){ddx=1;ddy=0;d=1} var push=(need-d)/2; a.dx-=ddx/d*push; a.dy-=ddy/d*push; b.dx+=ddx/d*push; b.dy+=ddy/d*push; mv=true } }
+    if(!mv) break }
+  L.forEach(function(o){ var cap=40; o.dx=Math.max(-cap,Math.min(cap,o.dx)); o.dy=Math.max(-cap,Math.min(cap,o.dy)); o.el.style.marginLeft=(o.dx/k)+'px'; o.el.style.marginTop=(o.dy/k)+'px' });
+  // ② 겹치는 이름표 숨기기 (중요한 것부터 자리 차지)
+  var boxes=L.map(function(o){ var x=o.x+o.dx, y=o.y+o.dy; return [x-o.r,y-o.r,x+o.r,y+o.r] });
+  L.slice().sort(function(a,b){return a.pr-b.pr}).forEach(function(o){ var lb=o.el.querySelector('.lb'); if(!lb) return; lb.classList.remove('lbx'); lb.style.cssText=''; if(lb.classList.contains('hide')) return;
+    var w=lb.offsetWidth, h=lb.offsetHeight, x=o.x+o.dx, y=o.y+o.dy, R=o.r+2;
+    var C=[['b',x-w/2,y+R],['t',x-w/2,y-R-h],['r',x+R,y-h/2],['l',x-R-w,y-h/2]], ok=null;
+    for(var c=0;c<C.length&&!ok;c++){ var r=[C[c][1],C[c][2],C[c][1]+w,C[c][2]+h], hit=false;
+      for(var q=0;q<boxes.length&&!hit;q++){ var b=boxes[q]; if(r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]) hit=true }
+      if(!hit) ok=[C[c][0],r] }
+    if(!ok){ lb.classList.add('lbx'); return }
+    boxes.push(ok[1]); var S=o.el.offsetWidth/2;
+    if(ok[0]==='t') lb.style.cssText='top:auto;bottom:100%;margin:0 0 2px';
+    else if(ok[0]==='r') lb.style.cssText='top:50%;left:100%;transform:translateY(-50%);margin:0 0 0 2px';
+    else if(ok[0]==='l') lb.style.cssText='top:50%;left:auto;right:100%;transform:translateY(-50%);margin:0 2px 0 0';
+  });
 }
 function ih(){ return box.clientWidth*H0/W0 }
 function kmin(){ return Math.max(1, box.clientHeight/ih()) }

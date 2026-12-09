@@ -167,3 +167,6 @@ window.G = {
     ['아이가 다치거나 길을 잃었어요.', '농촌테마공원 로비 <b>응급·안내</b>로 오거나 가까운 스태프에게 말해 주세요. 행사 문의 <b>0507-1308-9392</b>']
   ]
 };
+
+// 인트로 마지막 화면에서 꾸물냥이 글을 가리지 않게
+document.head.insertAdjacentHTML('beforeend','<style>#intro.done .kkm{bottom:calc(9% + 235px)!important;width:min(40vw,180px)!important}</style>');
