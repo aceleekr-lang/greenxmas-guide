@@ -61,7 +61,9 @@ nav.tabs button.on{color:var(--red)}
 .sres button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:9px 12px;font-family:inherit;font-size:15px;cursor:pointer}
 .sres button small{color:var(--muted)}
 #mapbox{position:relative;height:min(76vh,calc((100vw - 36px)*1.08),680px);border-radius:18px;overflow:hidden;background:#cfd8c4;border:2px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
-#inner{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#inner{position:absolute;left:0;top:0;transform-origin:0 0}
+#mapBack{display:flex;align-items:center;gap:6px;margin:10px 0 0;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:99px;padding:7px 16px 7px 12px;font-family:'Jua';font-size:16px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#mapBack[hidden]{display:none}
 #inner > img{width:100%;height:100%;pointer-events:none}
 #route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #mk{position:absolute;inset:0}
@@ -95,6 +97,7 @@ nav.tabs button.on{color:var(--red)}
 #sheetBg.on{opacity:1;pointer-events:auto}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:var(--paper);border-radius:22px 22px 0 0;z-index:90;transform:translateY(105%);transition:transform .25s;padding:6px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
 #sheet.on{transform:none}
+#sheet .sback{display:inline-block;margin:0 0 8px;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:99px;padding:4px 12px;font-family:'Jua';font-size:14px;cursor:pointer}
 #sheet .grab{width:44px;height:5px;border-radius:9px;background:#d9cdb6;margin:6px auto 8px}
 #sheet h2{margin:0;font-size:24px;color:var(--green)}
 #sheet .x{position:sticky;float:right;top:2px;z-index:3;border:0;background:#efe6d3;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
@@ -217,21 +220,48 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
   <div class="card">
     <h2>시작은 농촌테마공원 로비 웰컴존!</h2>
     <img class="pic" src="welcome.jpg" alt="시작은 농촌테마공원 로비 웰컴존">
-    <p>현장 구매 · 참여권 팔찌 · 꿀잠 구조대 미션 키트 · 사전예약 페이백 · 미션투어(마마구) 앱 안내 — <b>모두 여기서</b> 해요.</p>
+    <p>현장 구매 · 참여권 팔찌 · 꿀잠 구조대 미션 키트 · 사전예약 페이백 · 파자마 꿀잠단 등록(10~12시) · 미션투어(마마구) 앱 안내 — <b>모두 여기서</b> 해요.</p>
     <button class="btn g" type="button" data-go="farm">지도에서 웰컴존 보기</button>
   </div>
 
   <div class="card">
-    <h2>잠옷 입고 꿀잠 마을로 오세요!</h2>
+    <h2>잠옷 입고 오면 「파자마 꿀잠단」!</h2>
     <img class="pic" src="pajama.jpg" alt="파자마 꿀잠단 배지" style="max-width:220px;margin:8px auto">
-    <p><b>파자마 꿀잠단</b>(참여권 구매자) — 오전 10~12시 미션투어(마마구) 앱으로 파자마 사진을 인증하면 배지가 켜져요.</p>
-    <ul class="dot"><li>꿀잠 자는 척 대회·베개 싸움 우선 자리</li><li>파충류 포토타임·먹이주기 우선 예약</li><li>파자마 사진을 반영한 꾸물냥 특별 답장</li></ul>
+    <p>참여권을 산 사람은 모두 <b>꿀잠 구조대</b>예요. 그중 <b>잠옷을 입고 온 꿀잠 구조대</b>는 <b>파자마 꿀잠단</b>이 될 수 있어요.</p>
+    <h3>파자마 꿀잠단만의 혜택</h3>
+    <ul class="dot">
+      <li>😴 <b>꿀잠 자는 척 대회</b> 우선 자리</li>
+      <li>🛏️ <b>베개 싸움 대첩</b> 우선 자리</li>
+      <li>🦎 <b>파충류 포토타임 · 🐰 먹이주기</b> 우선 예약</li>
+      <li>💌 파자마 꿀잠단에게만 오는 <b>꾸물냥 특별 답장</b></li>
+    </ul>
+    <h3>이렇게 등록해요</h3>
+    <ul class="dot">
+      <li>① 잠옷을 입고 와요 — 위에 패딩·담요를 걸쳐도 괜찮아요</li>
+      <li>② <b>오전 10~12시</b>, 농촌테마공원 로비 웰컴존의 <b>파자마 꿀잠단 등록부스</b>에서 참여권 팔찌를 보여 주고 등록해요</li>
+      <li>③ 파자마 꿀잠단 배지를 받고 혜택을 누려요</li>
+    </ul>
+    <p class="note">※ 참여권 구매자만 등록할 수 있어요. 등록은 12시에 마감돼요.<br>※ 수면양말·안대·애착 인형까지 챙기면 꿀잠 마을 분위기가 더 살아나요!</p>
+    <button class="btn g" type="button" data-go="farm">지도에서 등록부스(웰컴존) 보기</button>
   </div>
 
   <div class="card" id="contestCard">
-    <h2>꾸물냥 그림 사전공모</h2>
+    <h2>내 그림이 행사장에 걸려요! 꾸물냥 그림 사전공모</h2>
     <img class="pic" src="contest.jpg" alt="꾸물냥을 그려 주세요! 꾸물냥 그림 사전공모">
-    <p>12. 10.(목) ~ 12. 16.(수) 23:59 접수 · 12. 17.(목) 발표 · 10명 선정(네이버 상품권 1만 원권) · 행사 당일 그린도서관 전시</p>
+    <p>잠꾸러기 먹구름 고양이 <b>꾸물냥</b>을 그려 주세요. 보내 준 그림은 행사 날 <b>그린도서관 「꾸물냥 그림 전시회」</b>에 걸려요. 가족과 함께 내 그림 앞에서 사진도 찍어 보세요!</p>
+    <ul class="dot">
+      <li>🖍️ <b>누구나, 몇 장이든</b> — 어린이·어른 모두, 색연필·물감·디지털 등 재료도 자유</li>
+      <li>🏆 <b>10명 선정</b> — 네이버 상품권 1만 원권 (12. 17.(목) 발표)</li>
+      <li>🗓️ 접수 <b>12. 10.(목) ~ 12. 16.(수) 23:59</b></li>
+    </ul>
+    <h3>이런 꾸물냥 어때요?</h3>
+    <ul class="dot">
+      <li>담요 덮고 꾸벅꾸벅 조는 꾸물냥</li>
+      <li>산타 모자 쓰고 선물을 나르는 꾸물냥</li>
+      <li>우리 가족과 크리스마스를 보내는 꾸물냥</li>
+      <li>꿈속에서 무지개 구름을 타는 꾸물냥</li>
+    </ul>
+    <p class="note">참여 방법: 그림 그리기 → SNS에 해시태그를 달아 공개로 올리기 → 접수 페이지에 작품 사진과 게시물 주소 올리기</p>
     <a class="btn g" id="contestBtn" href="#" target="_blank" rel="noopener">그림 공모 참여하기</a>
   </div>
 
@@ -281,6 +311,7 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
 
 <!-- 지도 -->
 <section class="page" id="p-map">
+  <button type="button" id="mapBack" hidden>← 보던 화면으로 돌아가기</button>
   <h2 style="margin:14px 0 4px;color:var(--red)">행사장 지도</h2>
   <input class="search" id="q" type="search" placeholder="어디로 갈까요? — 화장실, 솜사탕, 스노우볼, 주차장…" autocomplete="off">
   <div class="sres" id="sres" hidden></div>
@@ -380,13 +411,15 @@ function kkmDoze(k,o){ o=o||{}; var T=[];
 })();
 
 /* ── 탭 ── */
-var cur='home';
-function show(p){ cur=p; document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('on',s.id==='p-'+p)});
+var cur='home', back=null;
+function show(p){ cur=p; back=null; $('mapBack').hidden=true; document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('on',s.id==='p-'+p)});
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p)});
   window.scrollTo(0,0); if(p==='map') setTimeout(mapHome,0); if(p==='time') renderTime(); }
 $('tabs').onclick=function(e){var b=e.target.closest('button'); if(b) show(b.dataset.p)};
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]'); if(!b) return; e.preventDefault(); goPlace(b.dataset.go)});
 
+$('mapBack').onclick=function(){ var b=back; if(!b) return; closeSheet(); show(b.p); setTimeout(function(){window.scrollTo(0,b.y)},0) };
+var wcT=null;
 /* ── 링크 ── */
 var rb=$('reserveBtn'); if(G.RESERVE_URL){ rb.href=G.RESERVE_URL } else { rb.classList.add('off'); rb.textContent='예약하기 (오픈 예정)'; rb.removeAttribute('target'); rb.onclick=function(e){e.preventDefault(); alert('네이버 사전예약은 곧 열려요!')} }
 var cb=$('contestBtn'); if(G.CONTEST_URL){ cb.href=G.CONTEST_URL } else { cb.classList.add('off'); cb.textContent='그림 공모 접수 페이지 (준비 중)'; cb.removeAttribute('target'); cb.onclick=function(e){e.preventDefault()} }
@@ -464,10 +497,10 @@ function ih(){ return box.clientWidth*H0/W0 }
 function kmin(){ return Math.max(1, box.clientHeight/ih()) }
 function apply(){ var Wb=box.clientWidth,Hb=box.clientHeight; if(!Wb) return;
   inner.style.width=Wb+'px'; inner.style.height=ih()+'px';
-  k=Math.max(kmin(),Math.min(kmin()*7,k)); tx=Math.min(0,Math.max(Wb-Wb*k,tx)); ty=Math.min(0,Math.max(Hb-ih()*k,ty));
-  inner.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')'; inner.style.setProperty('--ik',(1/k).toFixed(4)); refresh() }
+  k=Math.max(kmin(),Math.min(kmin()*5,k)); tx=Math.min(0,Math.max(Wb-Wb*k,tx)); ty=Math.min(0,Math.max(Hb-ih()*k,ty));
+  inner.style.willChange='transform'; clearTimeout(wcT); wcT=setTimeout(function(){inner.style.willChange='auto'},220); inner.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')'; inner.style.setProperty('--ik',(1/k).toFixed(4)); refresh() }
 function mapHome(){ var Wb=box.clientWidth,Hb=box.clientHeight; if(!Wb) return; k=kmin(); tx=(Wb-Wb*k)/2; ty=(Hb-ih()*k)/2; apply() }
-function zoomAt(nk,cx,cy){ nk=Math.max(kmin(),Math.min(kmin()*7,nk)); var r=nk/k; tx=cx-(cx-tx)*r; ty=cy-(cy-ty)*r; k=nk; apply() }
+function zoomAt(nk,cx,cy){ nk=Math.max(kmin(),Math.min(kmin()*5,nk)); var r=nk/k; tx=cx-(cx-tx)*r; ty=cy-(cy-ty)*r; k=nk; apply() }
 function center(x,y,f){ var Wb=box.clientWidth,Hb=box.clientHeight; k=kmin()*f; tx=Wb/2-(fx(x)/100*Wb)*k; ty=Hb/2-(fy(y)/100*ih())*k; apply() }
 $('zin').onclick=function(){zoomAt(k*1.5,box.clientWidth/2,box.clientHeight/2)};
 $('zout').onclick=function(){zoomAt(k/1.5,box.clientWidth/2,box.clientHeight/2)};
@@ -495,7 +528,7 @@ $('q').addEventListener('input',function(){ var v=this.value.trim(); if(!v){$('s
 $('sres').onclick=function(e){ var b=e.target.closest('button[data-pl]'); if(!b) return; this.hidden=true; $('q').value='';
   var i=b.dataset.i===''?null:+b.dataset.i; var p=PL[b.dataset.pl], t=i==null?p:p.pts[i]; center(t.x,t.y,i==null?2:3); openPlace(p.id,i) };
 
-function goPlace(id,i){ var p=PL[id]; if(!p) return; show('map'); setTimeout(function(){ var t=(i!=null&&p.pts[i])||p; center(t.x,t.y,id==='park'?1.2:(i!=null?3:2)); openPlace(id,i) },30) }
+function goPlace(id,i){ var p=PL[id]; if(!p) return; var pv=cur!=='map'?{p:cur,y:window.scrollY}:back; show('map'); back=pv; $('mapBack').hidden=!back; setTimeout(function(){ var t=(i!=null&&p.pts[i])||p; center(t.x,t.y,id==='park'?1.2:(i!=null?3:2)); openPlace(id,i) },30) }
 
 /* ── 장소 카드(하단 시트) ── */
 function openPlace(id,i){ var p=PL[id]; selPlace=id; selPt=(i==null?null:i); refresh();
@@ -509,9 +542,11 @@ function openPlace(id,i){ var p=PL[id]; selPlace=id; selPt=(i==null?null:i); ref
   if(p.pts.some(function(t){return t.cinema})) h+='<h3 style="color:var(--red);margin:14px 0 4px">꿀잠 영화관 상영표</h3><table class="cin">'+cinRows(false)+'</table>';
   if(facs.length) h+='<h3 style="color:var(--green);margin:14px 0 4px">편의시설</h3><div class="facrow">'+facs.map(function(t){return '<span class="chip">'+t.icon+' '+esc(t.t)+'</span>'}).join('')+'</div>';
   if(p.parking) h+='<p class="note">지도의 빨간 점선이 주차장 → 농촌테마공원 로비 웰컴존 가는 길이에요.</p>';
+  if(back) h='<button type="button" class="sback" id="sheetBack">← 보던 화면으로</button>'+h;
   $('sc').innerHTML=h; $('sheet').classList.add('on'); $('sheetBg').classList.add('on'); $('sheet').scrollTop=0;
   var s=$('sc').querySelector('.item.sel'); if(s) setTimeout(function(){s.scrollIntoView({block:'center',behavior:'smooth'})},250) }
 function closeSheet(){ $('sheet').classList.remove('on'); $('sheetBg').classList.remove('on') }
+$('sc').addEventListener('click',function(e){ if(e.target.closest('#sheetBack')){ closeSheet(); $('mapBack').click() } });
 $('sx').onclick=closeSheet; $('sheetBg').onclick=closeSheet;
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet() });
 
