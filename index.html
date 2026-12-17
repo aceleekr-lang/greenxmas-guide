@@ -332,9 +332,9 @@ footer img{width:52px;display:inline-block;vertical-align:middle;margin-right:4p
   <div class="card">
     <h2>배고플 땐</h2>
     <ul class="dot">
-      <li><b>야외 먹거리 부스</b>(파머스마켓 앞) — 어묵 · 솜사탕 만들기 · 마시멜로 꼬치 · 핫도그 · 불고기버거 · 소시지바 · 음료</li>
+      <li><b>야외 먹거리 부스</b>(파머스마켓 앞) — 어묵 · 솜사탕 만들기 · 마시멜로 꼬치 · 핫도그 · 음료</li>
       <li>키트 속 <b>어묵 교환권</b>으로 어묵 한 그릇을 받아요 (운영시간 내 언제든)</li>
-      <li><b>밀크닉</b> — 파머스마켓 입점 업체 · 밀양사랑상품권 사용 가능</li>
+      <li><b>밀크닉</b> — 유부초밥 · 밀양강라면 · 닭강정 등 다양한 메뉴 · 밀양사랑상품권 사용 가능</li>
       <li>취식 공간: 그린도서관 · 밀크닉</li>
     </ul>
     <button class="btn g" type="button" data-go="farmers">지도에서 보기</button>
@@ -614,7 +614,7 @@ $('sx').onclick=closeSheet; $('sheetBg').onclick=closeSheet;
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet() });
 
 // 주소 해시로 바로 열기 (#map, #time, #faq, #fun, #place=farm)
-function byHash(){ var hsh=location.hash.replace('#',''); if(/^place=/.test(hsh)){ closeSheet(); goPlace(hsh.slice(6)) } else if(['fun','map','time','faq'].indexOf(hsh)>=0) show(hsh) }
+function byHash(){ var hsh=location.hash.replace('#','').split('~')[0]; if(/^place=/.test(hsh)){ closeSheet(); goPlace(hsh.slice(6)) } else if(hsh==='map'){ closeSheet(); show('map') } else if(['fun','map','time','faq'].indexOf(hsh)>=0) show(hsh) }
 byHash(); window.addEventListener('hashchange',byHash);
 })();
 </script>
